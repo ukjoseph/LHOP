@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141C2B" />
+  <title>2026 December · House of Prayer London</title>
+  <meta name="description" content="HOUSE OF PRAYER LONDON · DECEMBER 2026 · The Early & Latter Rain" />
+  <meta property="og:title" content="2026 December · House of Prayer London" />
+  <meta property="og:description" content="The Early & Latter Rain · Though tomorrow is uncertain, we shall not want" />
+  <meta property="og:image" content="https://ukjoseph.github.io/LHOP/december/lhop.JPG" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nanum+Myeongjo:wght@700;800&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    /* ============================================================
+       DECEMBER PALETTE
+       midnight · evergreen · candle gold · cranberry · snow paper
+       ============================================================ */
+    :root {
+      --paper: #FAF7F1;
+      --paper-2: #F2EDE4;
+      --card: #FFFFFF;
+      --line: #E6DFD2;
+      --text: #2A2F37;
+      --muted: #5C626C;
+      --midnight: #141C2B;
+      --evergreen: #1F3D35;
+      --gold: #A9843F;
+      --gold-light: #E2C68E;
+      --cranberry: #8C2F3C;
+      --snow: #F7F3EB;
+      --shadow: 0 20px 44px -26px rgba(20, 28, 43, 0.32);
+      --serif: 'Noto Serif KR', Georgia, serif;
+      --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --latin: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+
+    body {
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17.5px;
+      line-height: 1.92;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: lining-nums;
+    }
+    ::selection { background: rgba(169, 132, 63, 0.25); color: var(--midnight); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    #reading-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--gold);
+      z-index: 100; pointer-events: none;
+    }
+
+    /* ============================================================
+       HERO — night photo, light blur, text in lower third
+       ============================================================ */
+    .hero {
+      position: relative;
+      height: 74vh;
+      min-height: 480px;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 2rem 1.5rem clamp(2.5rem, 6vh, 4rem);
+      color: var(--snow);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--midnight);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: -12px;
+      background: url('lhop.JPG') center 34% / cover no-repeat;
+      filter: blur(1.6px) brightness(1.06) contrast(1.04) saturate(0.92);
+      z-index: -2;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(20, 28, 43, 0.28) 0%,
+          rgba(20, 28, 43, 0.04) 22%,
+          rgba(20, 28, 43, 0.06) 42%,
+          rgba(20, 28, 43, 0.50) 62%,
+          rgba(20, 28, 43, 0.82) 82%,
+          rgba(20, 28, 43, 0.92) 100%);
+      z-index: -1;
+    }
+
+    .hero-date {
+      font-family: var(--latin);
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.36em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      margin-bottom: 1.1rem;
+    }
+    .hero-title {
+      font-family: var(--latin);
+      font-size: clamp(2.35rem, 8.4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+    }
+    .hero-rule {
+      width: 44px; height: 1px;
+      margin: 1.25rem auto 0.95rem;
+      background: rgba(226, 198, 142, 0.85);
+    }
+    .hero-sub {
+      font-family: var(--latin);
+      font-size: clamp(0.92rem, 2.5vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .prose-wrap { max-width: 700px; margin: 0 auto; padding: 0 1.5rem; }
+    .wide-wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 5.25rem 0 3.5rem; }
+
+    .greeting {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 3vw, 1.18rem);
+      font-weight: 600;
+      color: var(--midnight);
+      margin-bottom: 4rem;
+    }
+
+    .kicker {
+      font-family: var(--latin);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 0.5rem;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 5.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.03em;
+      color: var(--midnight);
+      margin-bottom: 2.2rem;
+    }
+
+    .prose p { margin-bottom: 1.55rem; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* Key words: 이른 비 / 늦은 비 */
+    .rain {
+      font-weight: 600;
+      color: var(--midnight);
+      background: linear-gradient(transparent 60%, rgba(226, 198, 142, 0.42) 60%);
+      padding: 0 0.08em;
+      white-space: nowrap;
+    }
+    /* Key sentences: soft candle-gold underlay */
+    .key {
+      font-weight: 600;
+      color: var(--midnight);
+      background: linear-gradient(transparent 60%, rgba(226, 198, 142, 0.42) 60%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      padding: 0 0.08em;
+    }
+    /* Inline scripture */
+    .verse {
+      font-family: var(--serif);
+      font-weight: 600;
+      color: var(--cranberry);
+    }
+    .ref {
+      font-family: var(--serif);
+      font-size: 0.8em;
+      font-weight: 600;
+      color: #8A6A2F;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    /* Opening scripture */
+    .scripture {
+      position: relative;
+      margin: 0 0 3rem;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .scripture p {
+      font-family: var(--serif);
+      font-size: clamp(1.12rem, 3.5vw, 1.3rem);
+      font-weight: 500;
+      line-height: 1.9;
+      color: var(--midnight);
+    }
+    .scripture p b { font-weight: 700; color: var(--evergreen); }
+    .scripture cite {
+      display: block;
+      margin-top: 1rem;
+      font-style: normal;
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--cranberry);
+    }
+
+    /* Pull-quote (center statement) */
+    .pull {
+      margin: 2.75rem 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 3.6vw, 1.34rem);
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--midnight);
+    }
+    .pull::before, .pull::after {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      margin: 0 auto;
+      background: var(--gold);
+    }
+    .pull::before { margin-bottom: 1.3rem; }
+    .pull::after { margin-top: 1.3rem; }
+
+    /* Figures */
+    .figure { margin: 2.75rem auto 3.25rem; }
+    .frame {
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background: var(--midnight);
+    }
+    .frame img { width: 100%; }
+    .figure--bleed { margin-left: 0; margin-right: 0; }
+    .figure--bleed .frame { border-radius: 0; box-shadow: none; }
+    .figure--bleed .caption { padding: 0 1.5rem; }
+    .caption {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .caption .ref { font-size: 0.95em; }
+
+    /* Ornament */
+    .ornament {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      max-width: 700px; margin: 0 auto; padding: 0 1.5rem;
+      color: var(--gold);
+    }
+    .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .rain-lines { display: flex; gap: 7px; align-items: flex-start; height: 26px; }
+    .rain-lines i { display: block; width: 1px; background: var(--gold); opacity: 0.75; }
+    .rain-lines i:nth-child(1) { height: 14px; } .rain-lines i:nth-child(2) { height: 22px; }
+    .rain-lines i:nth-child(3) { height: 17px; } .rain-lines i:nth-child(4) { height: 26px; }
+    .rain-lines i:nth-child(5) { height: 15px; } .rain-lines i:nth-child(6) { height: 21px; }
+    .rain-lines i:nth-child(7) { height: 13px; }
+
+    /* ============================================================
+       PSALM 23
+       ============================================================ */
+    .psalm {
+      position: relative;
+      margin: 3.5rem 0;
+      padding: 2.9rem 2.4rem 2.4rem;
+      border-radius: 16px;
+      color: var(--snow);
+      background: var(--midnight);
+      box-shadow: 0 28px 54px -28px rgba(20, 28, 43, 0.65);
+    }
+    .psalm::before {
+      content: ''; position: absolute; inset: 10px;
+      border: 1px solid rgba(226, 198, 142, 0.2);
+      border-radius: 10px; pointer-events: none;
+    }
+    .psalm-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.7rem; }
+    .psalm-label {
+      font-family: var(--latin); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.26em; color: var(--gold-light);
+    }
+    .psalm-head::after { content: ''; flex: 1; height: 1px; background: rgba(226, 198, 142, 0.32); }
+    .psalm ol { list-style: none; display: grid; gap: 1rem; font-family: var(--serif); }
+    .psalm li { display: flex; gap: 0.95rem; font-size: clamp(1.01rem, 2.9vw, 1.1rem); line-height: 1.88; }
+    .psalm li.lead span:last-child { font-weight: 700; color: #FFFFFF; font-size: 1.06em; }
+    .psalm-num {
+      font-family: var(--latin); font-size: 1.15rem; font-weight: 700;
+      color: var(--gold-light); width: 1rem; flex-shrink: 0; user-select: none;
+    }
+    .psalm-ref {
+      margin-top: 1.7rem; text-align: right;
+      font-family: var(--serif); font-size: 0.88rem; color: var(--gold-light); letter-spacing: 0.06em;
+    }
+
+    .closing { margin-top: 0.5rem; }
+    .signature {
+      margin-top: 2.6rem; padding-top: 1.6rem;
+      border-top: 1px solid var(--line);
+      text-align: right;
+    }
+    .signature small {
+      display: block;
+      font-family: var(--latin);
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.22em; color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .signature strong {
+      font-family: var(--serif); font-size: 1.15rem; font-weight: 700;
+      color: var(--midnight); letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       PRAYER CARDS
+       ============================================================ */
+    .prayer {
+      padding: 5rem 0 5.5rem;
+      background:
+        linear-gradient(180deg, var(--paper-2) 0%, #EEE8DC 100%);
+      border-top: 1px solid var(--line);
+    }
+    .prayer-list { display: grid; gap: 2.75rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(230, 223, 210, 0.8);
+    }
+    .card-grid { display: grid; gap: 2rem; align-items: start; }
+    @media (min-width: 780px) {
+      .card-grid { grid-template-columns: 5fr 7fr; gap: 2.6rem; }
+      .card-grid--rev { grid-template-columns: 7fr 5fr; }
+      .card-grid--rev .poster { order: 2; }
+      .poster { position: sticky; top: 1.5rem; }
+    }
+    .poster {
+      overflow: hidden; border-radius: 12px;
+      background: var(--midnight);
+      box-shadow: 0 16px 32px -20px rgba(20, 28, 43, 0.45);
+    }
+    .poster-wrap { position: relative; }
+    .zoom-pill {
+      position: absolute; right: 0.6rem; bottom: 0.6rem;
+      background: rgba(20, 28, 43, 0.75); color: #fff;
+      font-size: 0.72rem; padding: 0.2rem 0.62rem; border-radius: 999px;
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em;
+      color: var(--evergreen);
+      background: rgba(31, 61, 53, 0.07);
+      border: 1px solid rgba(31, 61, 53, 0.16);
+      padding: 0.3rem 0.85rem; border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 4.6vw, 1.85rem);
+      font-weight: 700; line-height: 1.32; letter-spacing: -0.03em;
+      color: var(--midnight);
+      margin-bottom: 1.3rem;
+    }
+    .card-title em {
+      font-family: var(--latin);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 1.14em;
+      letter-spacing: 0;
+    }
+    .card-body p { margin-bottom: 1.2rem; font-size: 1.02rem; }
+    .card-body p:last-child { margin-bottom: 0; }
+
+    /* SET theme */
+    .theme {
+      position: relative;
+      margin: 0.2rem 0 1.5rem;
+      padding: 1.6rem 1.5rem 1.4rem;
+      border-radius: 12px;
+      text-align: center;
+      background: #FBF7EF;
+      border: 1px solid rgba(169, 132, 63, 0.25);
+    }
+    .theme-label {
+      font-family: var(--latin); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.34em; color: var(--cranberry); margin-bottom: 0.4rem;
+    }
+    .theme-en {
+      font-family: var(--latin); font-style: italic; font-weight: 600;
+      font-size: clamp(1.5rem, 5vw, 1.8rem); line-height: 1.25;
+      color: var(--midnight);
+    }
+    .theme-ko {
+      margin-top: 0.5rem;
+      font-family: var(--serif); font-weight: 700;
+      font-size: 1.02rem; line-height: 1.6; color: var(--evergreen);
+    }
+    .theme-ref {
+      margin-top: 0.45rem;
+      font-family: var(--serif); font-size: 0.84rem; font-weight: 600; color: var(--gold);
+    }
+
+    /* Trip schedule */
+    .schedule {
+      list-style: none;
+      margin: 0.2rem 0 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+    .schedule li {
+      display: grid;
+      grid-template-columns: 6.6rem 1fr;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.97rem;
+      line-height: 1.6;
+    }
+    .schedule .when { font-weight: 600; color: var(--cranberry); font-variant-numeric: tabular-nums; }
+    .schedule .what { color: var(--text); }
+
+    .end-actions {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+      padding: 3.5rem 1.5rem 4rem; background: #EEE8DC;
+    }
+    .end-btn {
+      padding: 0.8rem 1.6rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--midnight); background: transparent; color: var(--midnight);
+      font-family: var(--sans); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.02em; text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .end-btn:hover { background: var(--midnight); color: var(--snow); }
+    .end-btn--primary { background: var(--midnight); color: var(--snow); }
+    .end-btn--primary:hover { background: var(--evergreen); border-color: var(--evergreen); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: linear-gradient(180deg, var(--midnight) 0%, #0F1521 100%);
+      color: var(--snow);
+      padding: 4.75rem 1.5rem 3rem;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+    }
+    .footer-inner { max-width: 640px; margin: 0 auto; }
+    .footer-eyebrow {
+      font-family: var(--latin); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.32em; color: var(--gold-light); margin-bottom: 0.45rem;
+    }
+    .footer-title { font-family: var(--serif); font-size: clamp(1.5rem, 4.6vw, 1.8rem); font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .footer-address { font-size: 0.95rem; color: rgba(247, 243, 235, 0.88); }
+    .footer-hours { margin-top: 0.25rem; font-size: 0.95rem; color: var(--gold-light); letter-spacing: 0.03em; }
+    .footer-rule { width: 36px; height: 1px; margin: 2.4rem auto; background: rgba(226, 198, 142, 0.5); }
+    .footer-support { font-size: 0.94rem; color: rgba(247, 243, 235, 0.72); margin-bottom: 1.5rem; }
+
+    /* Accounts — deliberately quiet */
+    .accounts { display: grid; gap: 0.75rem; text-align: left; max-width: 340px; margin: 0 auto; }
+    
+    .account {
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .account-label {
+      font-family: var(--latin); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.22em; color: rgba(226, 198, 142, 0.72); margin-bottom: 0.3rem;
+    }
+    .account p { font-size: 0.84rem; line-height: 1.7; color: rgba(247, 243, 235, 0.8); }
+
+    .copyright {
+      margin-top: 2.75rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.74rem; letter-spacing: 0.12em; color: rgba(247, 243, 235, 0.62);
+    }
+
+    /* ============================================================
+       INTERACTIONS
+       ============================================================ */
+    .zoomable { cursor: zoom-in; transition: opacity 0.25s ease; }
+    .zoomable:hover { opacity: 0.94; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .hero-text { animation: rise 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .hero-text { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+      background: rgba(20, 28, 43, 0.94);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-height: 88vh; object-fit: contain; border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+    .lightbox-close {
+      position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    @media (min-width: 900px) { .hero::before { background-position: center 56%; } }
+
+    /* ============================================================
+       MOBILE
+       ============================================================ */
+    @media (max-width: 600px) {
+      body { font-size: 17px; line-height: 1.86; }
+      .br-pc { display: none; }
+      .hero { height: 72vh; min-height: 460px; padding-bottom: 2.5rem; }
+      .hero::before { background-position: 48% 40%; }
+      .prose-wrap, .wide-wrap { padding: 0 1.3rem; }
+      .section { padding: 3.75rem 0 2.75rem; }
+      .greeting { margin-bottom: 3rem; }
+      .scripture { padding: 2.2rem 0.25rem 1.7rem; }
+      .figure { margin: 2.2rem -0.3rem 2.6rem; }
+      .frame { border-radius: 10px; }
+      .psalm { padding: 2.3rem 1.45rem 1.9rem; margin: 2.75rem 0; }
+      .prayer { padding: 3.5rem 0 4rem; }
+      .prayer-list { gap: 2rem; }
+      .card { padding: 1.3rem 1.2rem 1.7rem; border-radius: 14px; }
+      .card-grid { gap: 1.5rem; }
+      .theme { padding: 1.35rem 1.1rem 1.2rem; }
+      .schedule li { grid-template-columns: 5.6rem 1fr; font-size: 0.94rem; }
+      /* Mobile type sizes matched to the August letter */
+      body { font-size: 1.15rem; line-height: 1.8; }
+      .card-body p { font-size: 1.04rem; line-height: 1.82; }
+      .greeting { font-size: 1.2rem; }
+      .kicker { font-size: 1rem; }
+      .scripture p { font-size: 1.2rem; }
+      .scripture cite { font-size: 0.95rem; }
+      .ref { font-size: 0.85em; }
+      .caption { font-size: 0.9rem; }
+      .pull { font-size: 1.25rem; }
+      .psalm li { font-size: 1.1rem; }
+      .psalm-ref { font-size: 0.95rem; }
+      .signature small { font-size: 0.95rem; }
+      .badge { font-size: 0.85rem; }
+      .zoom-pill { font-size: 0.78rem; }
+      .theme-label { font-size: 0.85rem; }
+      .theme-ko { font-size: 1.1rem; }
+      .theme-ref { font-size: 0.9rem; }
+      .hero-date { font-size: 1rem; }
+      .hero-sub { font-size: 1rem; }
+      .footer-eyebrow { font-size: 0.9rem; }
+      .footer-address, .footer-hours, .footer-support { font-size: 0.95rem; }
+      .account-label { font-size: 0.78rem; }
+      .account p { font-size: 0.88rem; }
+      .copyright { font-size: 0.78rem; }
+      .footer { padding: 3.75rem 1.3rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-text">
+      <p class="hero-date">2026 DECEMBER</p>
+      <h1 class="hero-title">House of Prayer London</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <p class="hero-sub">HOUSE OF PRAYER LONDON</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1 -->
+    <section class="section">
+      <div class="prose-wrap reveal">
+        <p class="greeting">Grace and peace to you, dear ministry partner.</p>
+
+        <p class="kicker">The Early &amp; Latter Rain</p>
+        <h2 class="section-heading">The Early &amp; Latter Rain</h2>
+
+        <blockquote class="scripture">
+          <p>I will give you the rain for your land in its season, <b>the early rain and the latter rain</b>,<br class="br-pc" /> that you may gather in your grain, your new wine, and your oil</p>
+          <cite>Deuteronomy 11:14</cite>
+        </blockquote>
+      </div>
+
+      <div class="wide-wrap reveal">
+        <figure class="figure">
+          <div class="frame">
+            <img src="desert.JPG" alt="Rain clouds gathering over the Judean wilderness" class="zoomable" data-lightbox="true" loading="lazy" />
+          </div>
+          <figcaption class="caption">The Judean Wilderness, Israel</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose-wrap prose reveal">
+        <p>In the land of Israel there is the <span class="rain">early rain</span>, which awakens the seed in autumn, and the <span class="rain">latter rain</span>, which ripens the fruit in spring. Looking back, our year too has known two rains. If <span class="key">the grace that gave us faith and opportunity to begin was the early rain</span>, then <span class="key">the grace that raised us up to walk again when we had no strength left was the latter rain</span>.</p>
+        <p>Egypt was a land watered by human feet, but the promised land was a land that had to look up to heaven and wait for rain <span class="ref">(Deut. 11:10–11)</span>. And of that land the Lord said, <span class="verse">“The eyes of the LORD your God are always on it, from the beginning of the year to the very end of the year”</span> <span class="ref">(Deut. 11:12)</span>.</p>
+        <p>So it is with our lives. Both our daily life and our ministry have been sustained not by our own strength, but by the grace granted to us each day. We confess that our boast is not in ourselves, but in the Lord alone.</p>
+      </div>
+    </section>
+
+    <div class="ornament" aria-hidden="true">
+      <span class="rain-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <!-- SECTION 2 -->
+    <section class="section">
+      <div class="prose-wrap reveal">
+        <p class="kicker">I Shall Not Want</p>
+        <h2 class="section-heading">Though Tomorrow Is Uncertain,<br />We Shall Not Want</h2>
+        <div class="prose">
+          <p>These are not peaceful times. Many nations advise their people to stockpile emergency food and supplies, yet it is far from clear what we are to prepare for. Systems keep failing one after another — government, finance, communications, distribution, even air traffic control — and often no one can tell whether it was an accident or an attack.</p>
+          <p>Alongside unknown threats stand known ones. Britain is taking part in defensive operations in the Middle East amid the war surrounding Iran, and supplying weapons to Ukraine against Russia — standing in the middle of tensions with both. As the everyday life we took for granted is shaken, anxiety and fear are taking deep root in every generation.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <figure class="figure figure--bleed">
+          <div class="frame">
+            <img src="rainbow.jpg" alt="A double rainbow over London through dark clouds" class="zoomable" data-lightbox="true" loading="lazy" />
+          </div>
+          <figcaption class="caption">Sutton, London</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose-wrap">
+        <div class="prose reveal">
+          <p>To prepare what we need is wise. Yet <span class="key">holding fast to what cannot be shaken always comes first.</span> The Lord who sends the rain in its season has not changed. Even if harder days come, nothing can stop His grace.</p>
+          <p>On the path where David sang “I shall not want,” there was still a valley of death, and there were enemies. Yet <span class="key">in the valley the Shepherd was with him, and in the presence of his enemies his cup overflowed.</span></p>
+        </div>
+
+        <p class="pull reveal">We too are not exempt from the valley,<br />but we do not walk that road alone.</p>
+
+        <div class="prose reveal">
+          <p>Jesus, who overcame the power of death on the cross, has granted us eternal love and rest. Indeed, He who is Himself love, the Prince of Peace, has promised to be with us always, to the very end of the age.</p>
+          <p>Satan continually tries to push us into a prison of anxiety and fear. But these words of the Lord, who has already set us free from the fear of death, we will recite with joy and proclaim with boldness.</p>
+        </div>
+
+        <aside class="psalm reveal" aria-label="Psalm 23">
+          <div class="psalm-head"><span class="psalm-label">PSALM 23</span></div>
+          <ol>
+            <li class="lead"><span class="psalm-num">1</span><span>The LORD is my shepherd; I shall not want.</span></li>
+            <li><span class="psalm-num">2</span><span>He makes me lie down in green pastures; He leads me beside the still waters.</span></li>
+            <li><span class="psalm-num">3</span><span>He restores my soul; He leads me in the paths of righteousness for His name’s sake.</span></li>
+            <li><span class="psalm-num">4</span><span>Yea, though I walk through the valley of the shadow of death, I will fear no evil; for You are with me; Your rod and Your staff, they comfort me.</span></li>
+            <li><span class="psalm-num">5</span><span>You prepare a table before me in the presence of my enemies; You anoint my head with oil; my cup runs over.</span></li>
+            <li><span class="psalm-num">6</span><span>Surely goodness and mercy shall follow me all the days of my life; and I will dwell in the house of the LORD forever.</span></li>
+          </ol>
+          <p class="psalm-ref">Psalm 23:1–6</p>
+        </aside>
+
+        <div class="prose closing reveal">
+          <p>We give heartfelt thanks to each one of you who has walked with us this year in love and obedience, becoming a precious channel of all that grace. May the Lord, who sends the <span class="rain">early rain</span> and the <span class="rain">latter rain</span> in their seasons, cause you in the new year also to gather in grain, new wine, and oil in overflowing measure.</p>
+          <div class="signature">
+            <small>2026. 12. LONDON</small>
+            <strong>With love and prayer,<br />Hoon Jong &amp; Sun Young</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRAYER CARDS -->
+    <section class="prayer" aria-label="Prayer requests">
+      <div class="wide-wrap">
+        <div class="prayer-list">
+
+          <!-- 2026 SET Winter -->
+          <article class="card reveal">
+            <div class="card-grid">
+              <div class="poster">
+                <div class="poster-wrap">
+                  <img src="set.jpg" alt="2026 SET Winter Conference poster" class="zoomable" data-lightbox="true" loading="lazy" />
+                  <span class="zoom-pill">Tap to enlarge</span>
+                </div>
+              </div>
+              <div>
+                <span class="badge">2026.12.26 – 12.30 · Liège, Belgium</span>
+                <h3 class="card-title"><em>2026 SET Winter</em></h3>
+                <div class="card-body">
+                  <p>From 26 to 30 December, 2026 SET Winter will be held in Liège, Belgium. Second- and third-generation Korean young adults and youth from across Europe will gather together, and this time I will be taking part through teaching and prayer.</p>
+                  <div class="theme">
+                    <p class="theme-label">THEME</p>
+                    <p class="theme-en">Surrendering as God’s Beloved Child</p>
+                    <p class="theme-ko">Fully surrendering as God’s beloved child</p>
+                    <p class="theme-ref">Galatians 2:20</p>
+                  </div>
+                  <p>In 2026, as clouds of darkness gather quickly, this gathering for the next generation in the heart of Europe leads us to pray with all the more tension and expectation. Please pray that through this SET (Seek · Encounter · Transform), they will <span class="key">seek God, encounter Him, and be transformed — rising up as a glorious generation that overcomes the present darkness</span>.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 한국·일본 방문 -->
+          <article class="card reveal">
+            <div class="card-grid card-grid--rev">
+              <div class="poster">
+                <div class="poster-wrap">
+                  <img src="Japan1.jpg" alt="2027 Osaka Celebration for the Nations poster" class="zoomable" data-lightbox="true" loading="lazy" />
+                  <span class="zoom-pill">Tap to enlarge</span>
+                </div>
+              </div>
+              <div>
+                <span class="badge">2027.2.9 – 3.13 · Korea &amp; Osaka</span>
+                <h3 class="card-title">Visit to Korea &amp; Japan</h3>
+                <div class="card-body">
+                  <p>We plan to visit Korea, departing on Tuesday 9 February 2027 and returning on Saturday 13 March. From Sunday 14 to Saturday 20 February we will also travel to Japan for <span class="key">the Celebration for the Nations in Osaka</span>. Please pray that the meetings and sharing that are truly needed will take place, and also for a place to stay in Korea.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <section class="end-actions" aria-label="Share and previous letter">
+      <button type="button" id="copy-link" class="end-btn end-btn--primary">Copy the link to this letter</button>
+      <a class="end-btn" href="https://ukjoseph.github.io/LHOP/august/" target="_blank" rel="noopener">Previous letter &rarr;</a>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner reveal">
+      <p class="footer-eyebrow">HOUSE OF PRAYER LONDON</p>
+      <h2 class="footer-title">House of Prayer London</h2>
+      <p class="footer-address">230 Lillie Road, Fulham, London, SW6 7QA</p>
+      <p class="footer-hours">Monday – Friday · 20:00 – 23:00</p>
+
+      <div class="footer-rule" aria-hidden="true"></div>
+
+      <p class="footer-support">Through prayer and giving, you can help sustain and build up the House of Prayer London together with us.</p>
+
+      <div class="accounts">
+        <div class="account">
+          <p class="account-label">UNITED KINGDOM</p>
+          <p>Barclays Bank · HJ LEE<br />Sort code 20-46-73 · Ac. no 80091774</p>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 HOUSE OF PRAYER LONDON</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const bar = document.getElementById('reading-progress');
+    function updateProgress() {
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('img[data-lightbox="true"]').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lb.classList.add('open'); document.body.style.overflow = 'hidden';
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    const copyBtn = document.getElementById('copy-link');
+    copyBtn.addEventListener('click', async () => {
+      const url = 'https://ukjoseph.github.io/LHOP/december/en.html';
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+        throw new Error('no share');
+      } catch (e) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.textContent = 'Link copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy the link to this letter'; }, 2500);
+        } catch (e2) { window.prompt('Please copy the link below', url); }
+      }
+    });
+  </script>
+</body>
+</html>
