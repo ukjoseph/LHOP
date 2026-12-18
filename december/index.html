@@ -104,22 +104,6 @@
           rgba(20, 28, 43, 0.92) 100%);
       z-index: -1;
     }
-    .prev-btn {
-      position: absolute; top: 1.5rem; right: 1.5rem; z-index: 2;
-      padding: 0.42rem 1.05rem;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-    .prev-btn:hover { background: rgba(255, 255, 255, 0.26); border-color: #fff; }
 
     .hero-date {
       font-family: var(--latin);
@@ -135,7 +119,7 @@
       font-size: clamp(2.35rem, 8.4vw, 3.6rem);
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.01em;
       color: #FFFFFF;
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
     }
@@ -469,6 +453,21 @@
     .schedule .when { font-weight: 600; color: var(--cranberry); font-variant-numeric: tabular-nums; }
     .schedule .what { color: var(--text); }
 
+    .end-actions {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+      padding: 3.5rem 1.5rem 4rem; background: #EEE8DC;
+    }
+    .end-btn {
+      padding: 0.8rem 1.6rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--midnight); background: transparent; color: var(--midnight);
+      font-family: var(--sans); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.02em; text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .end-btn:hover { background: var(--midnight); color: var(--snow); }
+    .end-btn--primary { background: var(--midnight); color: var(--snow); }
+    .end-btn--primary:hover { background: var(--evergreen); border-color: var(--evergreen); }
+
     /* ============================================================
        FOOTER
        ============================================================ */
@@ -550,7 +549,6 @@
       .br-pc { display: none; }
       .hero { height: 72vh; min-height: 460px; padding-bottom: 2.5rem; }
       .hero::before { background-position: 48% 40%; }
-      .prev-btn { top: 1rem; right: 1rem; font-size: 0.74rem; padding: 0.35rem 0.85rem; }
       .prose-wrap, .wide-wrap { padding: 0 1.3rem; }
       .section { padding: 3.75rem 0 2.75rem; }
       .greeting { margin-bottom: 3rem; }
@@ -584,7 +582,6 @@
       .theme-ref { font-size: 0.9rem; }
       .hero-date { font-size: 1rem; }
       .hero-sub { font-size: 1rem; }
-      .prev-btn { font-size: 0.8rem; }
       .footer-eyebrow { font-size: 0.9rem; }
       .footer-address, .footer-hours, .footer-support { font-size: 0.95rem; }
       .account-label { font-size: 0.78rem; }
@@ -599,7 +596,6 @@
 
   <!-- HERO -->
   <header class="hero">
-    <a class="prev-btn" href="https://ukjoseph.github.io/LHOP/august/" target="_blank" rel="noopener">지난 소식지 보기 &rarr;</a>
     <div class="hero-text">
       <p class="hero-date">2026 DECEMBER</p>
       <h1 class="hero-title">런던 기도의 집 소식</h1>
@@ -628,6 +624,7 @@
           <div class="frame">
             <img src="desert.JPG" alt="유대 광야 위로 몰려오는 비구름" class="zoomable" data-lightbox="true" loading="lazy" />
           </div>
+          <figcaption class="caption">이스라엘 유대광야</figcaption>
         </figure>
       </div>
 
@@ -658,6 +655,7 @@
           <div class="frame">
             <img src="rainbow.jpg" alt="먹구름 사이로 런던 하늘에 뜬 쌍무지개" class="zoomable" data-lightbox="true" loading="lazy" />
           </div>
+          <figcaption class="caption">Sutton, London</figcaption>
         </figure>
       </div>
 
@@ -750,6 +748,10 @@
         </div>
       </div>
     </section>
+    <section class="end-actions" aria-label="공유와 지난 소식지">
+      <button type="button" id="copy-link" class="end-btn end-btn--primary">이 소식지 링크 복사하기</button>
+      <a class="end-btn" href="https://ukjoseph.github.io/LHOP/august/" target="_blank" rel="noopener">지난 소식지 보기 &rarr;</a>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -818,6 +820,21 @@
     document.getElementById('lightbox-close').addEventListener('click', closeLb);
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    const copyBtn = document.getElementById('copy-link');
+    copyBtn.addEventListener('click', async () => {
+      const url = 'https://ukjoseph.github.io/LHOP/december/';
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+        throw new Error('no share');
+      } catch (e) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.textContent = '링크가 복사되었습니다';
+          setTimeout(() => { copyBtn.textContent = '이 소식지 링크 복사하기'; }, 2500);
+        } catch (e2) { window.prompt('아래 링크를 복사해 주세요', url); }
+      }
+    });
   </script>
 </body>
 </html>
